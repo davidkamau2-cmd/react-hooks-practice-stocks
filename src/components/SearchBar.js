@@ -1,38 +1,45 @@
 import React from "react";
 
-function SearchBar() {
+function SearchBar({ sortBy, setSortBy, filterBy, setFilterBy }) {
   return (
-    <div>
-      <strong>Sort by:</strong>
-      <label>
-        <input
-          type="radio"
-          value="Alphabetically"
-          name="sort"
-          checked={null}
-          onChange={null}
-        />
-        Alphabetically
-      </label>
-      <label>
-        <input
-          type="radio"
-          value="Price"
-          name="sort"
-          checked={null}
-          onChange={null}
-        />
-        Price
-      </label>
-      <br />
-      <label>
+    <div className="search-bar">
+      <div>
+        <strong>Sort by:</strong>
+        <label>
+          <input
+            type="radio"
+            name="sort"
+            value="Alphabetically"
+            checked={sortBy === "Alphabetically"}
+            onChange={(e) => setSortBy(e.target.value)}
+          />
+          Alphabetically
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="sort"
+            value="Price"
+            checked={sortBy === "Price"}
+            onChange={(e) => setSortBy(e.target.value)}
+          />
+          Price
+        </label>
+      </div>
+
+      <div>
         <strong>Filter:</strong>
-        <select onChange={null}>
+        <select
+          value={filterBy}
+          onChange={(e) => setFilterBy(e.target.value)}
+        >
+          <option value="All">All</option>
           <option value="Tech">Tech</option>
-          <option value="Sportswear">Sportswear</option>
           <option value="Finance">Finance</option>
+          <option value="Healthcare">Healthcare</option>
+          <option value="Energy">Energy</option>
         </select>
-      </label>
+      </div>
     </div>
   );
 }
